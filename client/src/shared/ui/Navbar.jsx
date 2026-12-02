@@ -18,7 +18,7 @@ export function Navbar() {
         <div className="navbar-left">
           <Link to={isAuthenticated ? '/doctors' : '/login'} className="navbar-brand">
             <span className="navbar-brand-mark">
-              <BrandMark size={20} />
+              <BrandMark size={19} />
             </span>
             <span>DrAppt</span>
           </Link>

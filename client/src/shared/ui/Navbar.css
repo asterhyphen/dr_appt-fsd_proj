@@ -1,15 +1,16 @@
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background-color: var(--bg-page);
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .navbar-inner {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
-  height: 60px;
+  height: 64px;
   padding: 0 var(--space-6);
   display: flex;
   align-items: center;
@@ -27,34 +28,46 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
+  transition: opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.navbar-brand:hover {
+  opacity: 0.85;
 }
 
 .navbar-brand-mark {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
   color: var(--accent);
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .navbar-link {
   display: inline-flex;
   align-items: center;
   height: 34px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth);
 }
 
 .navbar-link:hover {
@@ -70,12 +83,15 @@
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .navbar-user {
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 @media (max-width: 640px) {
@@ -85,7 +101,7 @@
   }
 
   .navbar-left {
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .navbar-user {
