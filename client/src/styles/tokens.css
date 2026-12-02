@@ -1,42 +1,41 @@
 :root {
-  /* Light mode surfaces (inspired by MedCare light cards + editorial paper canvas) */
-  --bg-page: #f8fafd;
+  /* Light Ink neutral ramp */
+  --bg-page: #f5f7fa;
   --bg-card: #ffffff;
-  --bg-subtle: #f1f6fb;
-  --bg-tint: #eaf4fc;
-  --bg-hover: #edf3f9;
+  --bg-raised: #eceff4;
+  --bg-hover: #eef2f6;
 
-  /* Hairline borders */
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  /* Hairlines */
+  --border-subtle: rgba(17, 24, 39, 0.08);
+  --border-strong: rgba(17, 24, 39, 0.16);
 
-  /* Text hierarchy (two-tone editorial contrast) */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #7a889b;
+  /* Text hierarchy */
+  --text-primary: #111827;
+  --text-secondary: #4b5565;
+  --text-muted: #6b7487;
 
-  /* Medical Cerulean Blue primary accent */
-  --accent: #0b84d8;
-  --accent-hover: #096eb6;
-  --accent-soft: #eaf4fc;
-  --accent-border: rgba(11, 132, 216, 0.3);
+  /* Single clinical cobalt accent (4.9:1 on white) */
+  --accent: #0b74c8;
+  --accent-hover: #095fa6;
+  --accent-soft: #eef6fc;
+  --accent-border: rgba(11, 116, 200, 0.28);
 
   /* Semantic tones */
   --success-text: #15803d;
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
 
-  --error-text: #c2392b;
+  --error-text: #dc2626;
   --error-bg: #fef2f2;
   --error-border: #fecaca;
 
-  --muted-badge-text: #475569;
-  --muted-badge-bg: #f1f5f9;
-  --muted-badge-border: #e2e8f0;
+  --muted-badge-text: #4b5565;
+  --muted-badge-bg: #eceff4;
+  --muted-badge-border: rgba(17, 24, 39, 0.08);
 
   /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* 4px spacing scale */
   --space-1: 4px;
@@ -50,17 +49,17 @@
   --space-12: 48px;
 
   /* Nested radii */
+  --radius-xs: 6px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
 
-  /* Soft light-mode elevation */
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.025);
-  --shadow-card-hover: 0 8px 24px rgba(11, 132, 216, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  /* Neutral light-mode depth */
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.06);
 
-  /* Smooth easing curves */
+  /* Single easing curve */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 260ms;
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
 }
