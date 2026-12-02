@@ -1,21 +1,107 @@
-.auth-container {
-  max-width: 420px;
-  margin: var(--space-8) auto 0;
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+  margin-top: var(--space-4);
+  animation: pageFadeSlide var(--duration-base) var(--ease-smooth) both;
 }
 
-.auth-header {
-  margin-bottom: var(--space-6);
+.auth-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.auth-showcase-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .auth-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
   color: var(--text-primary);
 }
 
 .auth-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 380px;
+}
+
+.auth-visual-frame {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: center;
+}
+
+.auth-visual-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.auth-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.auth-step-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-step-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.auth-step-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.auth-card-header {
+  margin-bottom: var(--space-5);
+}
+
+.auth-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.auth-card-subtitle {
   margin: var(--space-1) 0 0;
   font-size: 14px;
   color: var(--text-secondary);
@@ -28,26 +114,28 @@
   padding: var(--space-1);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   margin-bottom: var(--space-5);
 }
 
 .auth-tab {
-  height: 34px;
+  height: 36px;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: transparent;
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-fast) var(--ease-smooth);
 }
 
 .auth-tab.active {
-  background-color: var(--bg-page);
+  background-color: var(--bg-card);
   color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .form-stack {
@@ -69,14 +157,16 @@
 }
 
 .field-input {
-  height: 40px;
+  height: 42px;
   padding: 0 var(--space-3);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  background-color: var(--bg-page);
+  background-color: var(--bg-card);
   font-size: 14px;
   color: var(--text-primary);
-  transition: border-color var(--duration-fast) var(--ease-standard);
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-fast) var(--ease-smooth);
 }
 
 .field-input::placeholder {
@@ -97,4 +187,22 @@
 .auth-submit {
   width: 100%;
   margin-top: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-showcase,
+  .auth-card {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
 }

@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { getErrorMessage } from '../../shared/api/httpClient';
 import { useAuth } from '../../shared/auth/AuthContext';
 import { Alert } from '../../shared/ui/Feedback';
+import { ClinicScheduleVisual } from '../../shared/ui/Icons';
 import { loginPatient, registerPatient } from './auth.api';
 import './AuthPage.css';
 
@@ -78,17 +79,54 @@ export function AuthPage({ initialMode = 'login' }) {
   }
 
   return (
-    <div className="auth-container">
-      <div className="auth-header">
-        <h1 className="auth-title">{isRegister ? 'Create patient account' : 'Patient sign in'}</h1>
-        <p className="auth-subtitle">
-          {isRegister
-            ? 'Register to browse doctors and book an appointment'
-            : 'Sign in to view doctors and manage your appointments'}
-        </p>
-      </div>
+    <div className="auth-shell">
+      <aside className="auth-showcase">
+        <div className="auth-showcase-top">
+          <div className="page-eyebrow">
+            <span className="eyebrow-dot" />
+            <span>Outpatient clinic portal</span>
+          </div>
+          <h1 className="auth-title">
+            <span className="title-muted">Simple</span> doctor{' '}
+            <span className="title-muted">appointment</span> scheduling
+          </h1>
+          <p className="auth-subtitle">
+            Browse local specialists by department, inspect open consultation hours, and reserve a time slot in seconds.
+          </p>
+        </div>
 
-      <div className="card">
+        <div className="auth-visual-frame">
+          <ClinicScheduleVisual />
+        </div>
+
+        <div className="auth-steps">
+          <div className="auth-step-item">
+            <span className="auth-step-index">01</span>
+            <span className="auth-step-label">Browse specialists</span>
+          </div>
+          <div className="auth-step-item">
+            <span className="auth-step-index">02</span>
+            <span className="auth-step-label">Select open slot</span>
+          </div>
+          <div className="auth-step-item">
+            <span className="auth-step-index">03</span>
+            <span className="auth-step-label">Manage visits</span>
+          </div>
+        </div>
+      </aside>
+
+      <section className="card auth-card">
+        <div className="auth-card-header">
+          <h2 className="auth-card-title">
+            {isRegister ? 'Create patient account' : 'Patient sign in'}
+          </h2>
+          <p className="auth-card-subtitle">
+            {isRegister
+              ? 'Register with your name, email, and a password'
+              : 'Enter your credentials to view doctors and appointments'}
+          </p>
+        </div>
+
         <div className="auth-tabs" role="tablist" aria-label="Authentication mode">
           <button
             type="button"
@@ -174,7 +212,7 @@ export function AuthPage({ initialMode = 'login' }) {
                 : 'Sign in'}
           </button>
         </form>
-      </div>
+      </section>
     </div>
   );
 }
