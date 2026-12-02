@@ -7,33 +7,41 @@
 }
 
 .filter-chip {
-  height: 34px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-page);
+  background-color: var(--bg-card);
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth),
+    transform var(--duration-fast) var(--ease-smooth);
 }
 
 .filter-chip:hover {
   background-color: var(--bg-hover);
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
+.filter-chip:active {
+  transform: scale(0.97);
+}
+
 .filter-chip.active {
-  background-color: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 132, 216, 0.22);
 }
 
 .doctors-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--space-4);
 }
 
@@ -42,35 +50,62 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-5);
-  padding: var(--space-5);
-  background-color: var(--bg-page);
+  padding: var(--space-6);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+  animation: cardReveal var(--duration-base) var(--ease-smooth) both;
+  animation-delay: calc(var(--item-index, 0) * 35ms);
+  transition:
+    transform var(--duration-base) var(--ease-smooth),
+    box-shadow var(--duration-base) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.doctor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--accent-border);
+}
+
+.doctor-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.doctor-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .doctor-specialty {
-  display: inline-block;
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid rgba(11, 132, 216, 0.16);
   font-size: 12px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--accent);
 }
 
 .doctor-name {
-  margin: var(--space-3) 0 var(--space-1);
-  font-size: 17px;
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 18px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
 .doctor-meta {
   margin: 0;
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .doctor-footer {

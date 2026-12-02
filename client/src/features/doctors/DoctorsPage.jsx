@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getErrorMessage } from '../../shared/api/httpClient';
 import { Alert, EmptyState, LoadingState } from '../../shared/ui/Feedback';
-import { ClockIcon } from '../../shared/ui/Icons';
+import { ArrowRightIcon, ClockIcon } from '../../shared/ui/Icons';
 import { fetchDoctors } from './doctors.api';
 import './DoctorsPage.css';
 
@@ -34,12 +34,23 @@ export function DoctorsPage() {
   }, [loadDoctors, selectedSpecialty]);
 
   return (
-    <section>
+    <section className="page-section">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Doctors</h1>
-          <p className="page-subtitle">Browse available specialists and pick a date to view open slots</p>
+          <div className="page-eyebrow">
+            <span className="eyebrow-dot" />
+            <span>Medical directory</span>
+          </div>
+          <h1 className="page-title">
+            <span className="title-muted">Find your</span> specialist
+          </h1>
+          <p className="page-subtitle">
+            Filter doctors by specialty and open a schedule to pick an available slot
+          </p>
         </div>
+        {!loading && doctors.length > 0 ? (
+          <span className="mono-meta">{doctors.length} specialists listed</span>
+        ) : null}
       </div>
 
       {specialties.length > 0 ? (
@@ -104,16 +115,24 @@ export function DoctorsPage() {
         />
       ) : (
         <div className="doctors-grid">
-          {doctors.map((doctor) => {
+          {doctors.map((doctor, index) => {
             const firstSlot = doctor.slotTimes?.[0];
             const lastSlot = doctor.slotTimes?.[doctor.slotTimes.length - 1];
             const hoursSummary =
               firstSlot && lastSlot ? `${firstSlot} - ${lastSlot}` : 'Hours vary';
+            const indexLabel = String(index + 1).padStart(2, '0');
 
             return (
-              <article key={doctor.id} className="doctor-card">
+              <article
+                key={doctor.id}
+                className="doctor-card"
+                style={{ '--item-index': Math.min(index, 8) }}
+              >
                 <div>
-                  <span className="doctor-specialty">{doctor.specialty}</span>
+                  <div className="doctor-card-top">
+                    <span className="doctor-specialty">{doctor.specialty}</span>
+                    <span className="doctor-index">{indexLabel}</span>
+                  </div>
                   <h2 className="doctor-name">{doctor.name}</h2>
                   <p className="doctor-meta tabular-nums">
                     {doctor.experienceYears} years experience
@@ -126,7 +145,8 @@ export function DoctorsPage() {
                     <span>{hoursSummary}</span>
                   </span>
                   <Link to={`/doctors/${doctor.id}`} className="btn btn-primary btn-sm">
-                    View slots
+                    <span>View slots</span>
+                    <ArrowRightIcon size={14} />
                   </Link>
                 </div>
               </article>

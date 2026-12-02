@@ -83,7 +83,7 @@ export function DoctorDetailPage() {
   const freeCount = slots.filter((s) => s.available).length;
 
   return (
-    <section>
+    <section className="page-section">
       <Link to="/doctors" className="back-link">
         <ArrowLeftIcon size={15} />
         <span>Back to doctors</span>
@@ -94,7 +94,7 @@ export function DoctorDetailPage() {
         message={error}
         action={
           !loading ? (
-            <button type="button" className="btn btn-secondary btn-sm" onClick={loadSlots}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => loadSlots()}>
               Retry
             </button>
           ) : null
@@ -157,7 +157,9 @@ export function DoctorDetailPage() {
 
           <div className="card">
             <div className="slot-panel-header">
-              <h2 className="slot-panel-title tabular-nums">Slots for {date}</h2>
+              <h2 className="slot-panel-title tabular-nums">
+                <span className="title-muted">Slots for</span> {date}
+              </h2>
               <div className="slot-legend">
                 <span className="legend-item">
                   <span className="legend-dot legend-dot-free" />
@@ -180,7 +182,7 @@ export function DoctorDetailPage() {
             ) : (
               <>
                 <div className="slots-grid" role="group" aria-label="Available time slots">
-                  {slots.map((slot) => {
+                  {slots.map((slot, index) => {
                     const isSelected = selectedTime === slot.time;
                     const isTaken = !slot.available;
 
@@ -190,6 +192,7 @@ export function DoctorDetailPage() {
                         type="button"
                         disabled={isTaken || booking}
                         aria-pressed={isSelected}
+                        style={{ '--item-index': Math.min(index, 10) }}
                         className={`slot-card ${isTaken ? 'taken' : ''} ${
                           isSelected ? 'selected' : ''
                         }`}
