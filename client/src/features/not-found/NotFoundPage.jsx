@@ -6,7 +6,7 @@ export function NotFoundPage() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <section>
+    <section className="page-section">
       <EmptyState
         title="Page not found"
         description="The requested page does not exist or may have moved."

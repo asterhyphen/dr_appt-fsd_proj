@@ -48,13 +48,21 @@ export function AppointmentsPage() {
   }
 
   return (
-    <section>
+    <section className="page-section">
       <div className="page-header">
         <div>
-          <h1 className="page-title">My appointments</h1>
-          <p className="page-subtitle">View upcoming visits or cancel a booking to release the slot</p>
+          <div className="page-eyebrow">
+            <span className="eyebrow-dot" />
+            <span>Patient visits</span>
+          </div>
+          <h1 className="page-title">
+            <span className="title-muted">Your scheduled</span> appointments
+          </h1>
+          <p className="page-subtitle">
+            Review upcoming bookings or cancel a visit to make the slot available again
+          </p>
         </div>
-        <Link to="/doctors" className="btn btn-secondary btn-sm">
+        <Link to="/doctors" className="btn btn-primary btn-sm">
           Book another slot
         </Link>
       </div>
@@ -86,14 +94,20 @@ export function AppointmentsPage() {
         />
       ) : (
         <div className="appointments-list">
-          {appointments.map((item) => {
+          {appointments.map((item, index) => {
             const isBooked = item.status === 'booked';
             const isCancelling = cancellingId === item.id;
+            const indexLabel = String(index + 1).padStart(2, '0');
 
             return (
-              <article key={item.id} className="appointment-row">
+              <article
+                key={item.id}
+                className="appointment-row"
+                style={{ '--item-index': Math.min(index, 8) }}
+              >
                 <div className="appointment-info">
                   <div className="appointment-top">
+                    <span className="appointment-index">{indexLabel}</span>
                     <h2 className="appointment-doctor">
                       {item.doctor?.name || 'Doctor'}
                     </h2>
