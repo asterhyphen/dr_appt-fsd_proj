@@ -45,7 +45,14 @@ drappt/
 - **Simple MERN demo authentication**: Kept intentionally free of hashing or encryption for demo clarity. Passwords are validated on input and omitted from all API responses, and sign-in returns the user record ID as a bearer token stored in `localStorage` and verified by `authMiddleware` via MongoDB lookup.
 - **Double-booking prevention**: The `Appointment` collection defines a partial unique index on `{ doctorId: 1, date: 1, time: 1 }` filtered to `{ status: 'booked' }`. Concurrent requests for the same slot fail deterministically with MongoDB duplicate key error `11000`, which the API returns as HTTP `409` (`{ "error": "Slot already booked" }`). Cancelled appointments drop out of the partial index so the slot immediately becomes available again while preserving history.
 - **Central error handling**: All errors flow into a single Express error middleware that returns `{ "error": "<message>" }` with the matching status code (`400`, `401`, `403`, `404`, `409`, or `500`) without exposing stack traces.
-- **Local-only execution**: Runs offline against local MongoDB (`mongodb://127.0.0.1:27017/drappt`) using system fonts, plain CSS design tokens, and bundled inline SVG icons with no external CDNs or third-party services.
+- **Local-only execution**: Runs offline against local MongoDB (`mongodb://127.0.0.1:27017/drappt`) using locally bundled `DM Sans` and `JetBrains Mono` fonts (`@fontsource`), plain CSS design tokens, and bundled inline SVG icons with no external CDNs or third-party services.
+
+## Application Flow
+
+1. **Authenticate (`/login` or `/register`)**: A patient creates an account or signs in. The API returns the user profile and bearer token, which are saved to `localStorage` via `AuthContext`. Unauthenticated visits to protected routes redirect to `/login`.
+2. **Browse Doctors (`/doctors`)**: Authenticated patients view seeded doctors, filter by specialty (`GET /api/doctors?specialty=`), and open any specialist's schedule.
+3. **Pick Date and Book Slot (`/doctors/:id`)**: Choosing a date queries `GET /api/doctors/:id/slots?date=YYYY-MM-DD`, displaying each consultation time as `Free` or `Taken`. Selecting a free slot and confirming sends `POST /api/appointments` (`201` on success, `409` inline alert if already taken).
+4. **Manage Appointments (`/appointments`)**: Patients view their own bookings (`GET /api/appointments/me`) and can cancel a booked visit (`PATCH /api/appointments/:id/cancel`), immediately releasing that time slot for future bookings.
 
 ## Local Setup
 
