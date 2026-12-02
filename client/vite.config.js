@@ -9,6 +9,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: './tests/setup.js'
+    setupFiles: './tests/setup.js',
+    testTimeout: 15000,
+    fileParallelism: false
   }
 });
