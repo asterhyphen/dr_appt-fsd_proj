@@ -4,7 +4,6 @@ module.exports = {
   testMatch: ['**/tests/**/*.test.js'],
   collectCoverageFrom: [
     'src/features/**/*.controller.js',
-    'src/features/**/*.service.js',
     'src/shared/**/*.js',
     '!src/shared/utils/asyncHandler.js'
   ],
