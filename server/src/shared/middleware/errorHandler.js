@@ -33,10 +33,6 @@ function normalizeError(err) {
     return resolveDuplicateKeyError(err);
   }
 
-  if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
-    return new AppError('Invalid or expired token', 401);
-  }
-
   return null;
 }
 

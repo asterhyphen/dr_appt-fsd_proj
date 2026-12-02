@@ -1,11 +1,10 @@
-const jwt = require('jsonwebtoken');
-const env = require('../../config/env');
 const AppError = require('../errors/AppError');
 const asyncHandler = require('../utils/asyncHandler');
+const { isValidObjectId } = require('../utils/validation');
 const User = require('../../features/auth/auth.model');
 
 /**
- * Verifies the Bearer JWT and attaches the authenticated patient to `req.user`.
+ * Authenticates requests using `Authorization: Bearer <userId>` for the demo prototype.
  */
 const authenticate = asyncHandler(async (req, _res, next) => {
   const authHeader = req.headers.authorization;
@@ -14,12 +13,11 @@ const authenticate = asyncHandler(async (req, _res, next) => {
   }
 
   const token = authHeader.slice(7).trim();
-  if (!token) {
-    throw new AppError('Authentication token is required', 401);
+  if (!isValidObjectId(token)) {
+    throw new AppError('Invalid or expired token', 401);
   }
 
-  const payload = jwt.verify(token, env.jwtSecret);
-  const user = await User.findById(payload.sub).select('_id name email').lean();
+  const user = await User.findById(token).select('_id name email').lean();
   if (!user) {
     throw new AppError('Invalid or expired token', 401);
   }
