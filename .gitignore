@@ -3,6 +3,7 @@ node_modules/
 
 # Environment variables
 .env
+.env.example
 .env.local
 .env.*.local
 
@@ -17,3 +18,5 @@ npm-debug.log*
 
 # OS files
 .DS_Store
+
+PRD.pdf
