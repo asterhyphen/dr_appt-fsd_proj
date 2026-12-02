@@ -7,9 +7,9 @@
 }
 
 .filter-chip {
-  height: 36px;
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
+  height: 34px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-card);
   font-size: 13px;
@@ -29,14 +29,13 @@
 }
 
 .filter-chip:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .filter-chip.active {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(11, 132, 216, 0.22);
 }
 
 .doctors-grid {
@@ -50,23 +49,21 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-5);
-  padding: var(--space-6);
+  padding: var(--space-5);
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-sm);
   animation: cardReveal var(--duration-base) var(--ease-smooth) both;
   animation-delay: calc(var(--item-index, 0) * 35ms);
   transition:
-    transform var(--duration-base) var(--ease-smooth),
-    box-shadow var(--duration-base) var(--ease-smooth),
-    border-color var(--duration-fast) var(--ease-smooth);
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-fast) var(--ease-smooth);
 }
 
 .doctor-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--accent-border);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .doctor-card-top {
@@ -85,19 +82,18 @@
 .doctor-specialty {
   display: inline-flex;
   align-items: center;
-  padding: 4px var(--space-3);
-  border-radius: var(--radius-pill);
-  background-color: var(--accent-soft);
-  border: 1px solid rgba(11, 132, 216, 0.16);
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-raised);
   font-size: 12px;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 .doctor-name {
   margin: var(--space-4) 0 var(--space-1);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
@@ -105,7 +101,7 @@
 .doctor-meta {
   margin: 0;
   font-size: 13px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .doctor-footer {

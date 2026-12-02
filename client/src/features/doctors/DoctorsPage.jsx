@@ -37,10 +37,6 @@ export function DoctorsPage() {
     <section className="page-section">
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">
-            <span className="eyebrow-dot" />
-            <span>Medical directory</span>
-          </div>
           <h1 className="page-title">
             <span className="title-muted">Find your</span> specialist
           </h1>
@@ -49,7 +45,7 @@ export function DoctorsPage() {
           </p>
         </div>
         {!loading && doctors.length > 0 ? (
-          <span className="mono-meta">{doctors.length} specialists listed</span>
+          <span className="mono-meta">{doctors.length} specialists</span>
         ) : null}
       </div>
 
@@ -126,7 +122,7 @@ export function DoctorsPage() {
               <article
                 key={doctor.id}
                 className="doctor-card"
-                style={{ '--item-index': Math.min(index, 8) }}
+                style={{ '--item-index': Math.min(index, 6) }}
               >
                 <div>
                   <div className="doctor-card-top">

@@ -51,10 +51,6 @@ export function AppointmentsPage() {
     <section className="page-section">
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">
-            <span className="eyebrow-dot" />
-            <span>Patient visits</span>
-          </div>
           <h1 className="page-title">
             <span className="title-muted">Your scheduled</span> appointments
           </h1>
@@ -103,7 +99,7 @@ export function AppointmentsPage() {
               <article
                 key={item.id}
                 className="appointment-row"
-                style={{ '--item-index': Math.min(index, 8) }}
+                style={{ '--item-index': Math.min(index, 6) }}
               >
                 <div className="appointment-info">
                   <div className="appointment-top">
