@@ -14,9 +14,9 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true
     },
-    passwordHash: {
+    password: {
       type: String,
-      required: true
+      required: [true, 'Password is required']
     }
   },
   {
