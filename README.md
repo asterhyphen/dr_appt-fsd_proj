@@ -1,10 +1,10 @@
 # DrAppt
 
-DrAppt is a local-first doctor appointment scheduling application built on the MERN stack (MongoDB, Express, React, Node.js). A patient can register, sign in, browse doctors by specialty, inspect free and taken time slots for a chosen date, book an open slot, and view or cancel their own appointments.
+DrAppt is a local-first doctor appointment scheduling demo prototype built on the MERN stack (MongoDB, Express, React, Node.js). A patient can register, sign in, browse doctors by specialty, inspect free and taken time slots for a chosen date, book an open slot, and view or cancel their own appointments.
 
 ## Architecture
 
-Both the backend (`server/`) and frontend (`client/`) follow a **feature-first architecture**. Each domain capability owns its models, validation, services, controllers, routes, or UI components, while cross-cutting utilities and middleware live in `shared/` and `config/`.
+Both the backend (`server/`) and frontend (`client/`) follow a **feature-first architecture** built around straightforward MERN fundamentals. Each domain capability is self-contained inside `features/`, while cross-cutting utilities and middleware live in `shared/` and `config/`.
 
 ```
 drappt/
@@ -13,9 +13,9 @@ drappt/
 │   │   ├── config/                 # Environment configuration and Mongoose connection helper
 │   │   ├── shared/                 # Auth middleware, central error handler, AppError, validation utils
 │   │   ├── features/
-│   │   │   ├── auth/               # User model, register/login validation, service, controller, routes
-│   │   │   ├── doctors/            # Doctor model, idempotent seed, slot availability service, controller, routes
-│   │   │   └── appointments/       # Appointment model, slot-conflict service, controller, routes
+│   │   │   ├── auth/               # User model, register/login controller, routes
+│   │   │   ├── doctors/            # Doctor model, idempotent seed, doctors/slots controller, routes
+│   │   │   └── appointments/       # Appointment model, booking/listing/cancel controller, routes
 │   │   ├── app.js                  # Express app wiring
 │   │   ├── server.js               # HTTP server entrypoint
 │   │   └── seed.js                 # Local database seed CLI
@@ -31,7 +31,7 @@ drappt/
     │   │   ├── doctors/            # Doctors directory, specialty filter, doctor detail and slot picker
     │   │   ├── appointments/       # Patient appointments list and cancellation flow
     │   │   └── not-found/          # 404 fallback screen
-    │   ├── styles/                 # CSS design tokens and base stylesheet
+    │   ├── styles/                 # Light-mode CSS design tokens, dot-field surface, and transition primitives
     │   ├── App.jsx                 # Router and application shell
     │   └── main.jsx                # React entrypoint
     ├── tests/                      # Vitest + React Testing Library component tests
@@ -42,6 +42,7 @@ drappt/
 
 ## Key Design Decisions
 
+- **Simple MERN demo authentication**: Kept intentionally free of hashing or encryption for demo clarity. Passwords are validated on input and omitted from all API responses, and sign-in returns the user record ID as a bearer token stored in `localStorage` and verified by `authMiddleware` via MongoDB lookup.
 - **Double-booking prevention**: The `Appointment` collection defines a partial unique index on `{ doctorId: 1, date: 1, time: 1 }` filtered to `{ status: 'booked' }`. Concurrent requests for the same slot fail deterministically with MongoDB duplicate key error `11000`, which the API returns as HTTP `409` (`{ "error": "Slot already booked" }`). Cancelled appointments drop out of the partial index so the slot immediately becomes available again while preserving history.
 - **Central error handling**: All errors flow into a single Express error middleware that returns `{ "error": "<message>" }` with the matching status code (`400`, `401`, `403`, `404`, `409`, or `500`) without exposing stack traces.
 - **Local-only execution**: Runs offline against local MongoDB (`mongodb://127.0.0.1:27017/drappt`) using system fonts, plain CSS design tokens, and bundled inline SVG icons with no external CDNs or third-party services.
@@ -85,7 +86,7 @@ All endpoints except `/api/auth/register` and `/api/auth/login` require an `Auth
 | Method | Endpoint | Auth | Purpose | Success |
 | --- | --- | --- | --- | --- |
 | POST | `/api/auth/register` | No | Create a patient account | `201` |
-| POST | `/api/auth/login` | No | Authenticate and receive JWT | `200` |
+| POST | `/api/auth/login` | No | Authenticate and receive token | `200` |
 | GET | `/api/doctors?specialty=` | Yes | List doctors with optional specialty filter | `200` |
 | GET | `/api/doctors/:id/slots?date=YYYY-MM-DD` | Yes | View free and taken slots for a date | `200` |
 | POST | `/api/appointments` | Yes | Book a free slot | `201` |
@@ -136,16 +137,16 @@ npm test
 npm run test:coverage
 ```
 
-Observed coverage across controllers, services, and middleware (`20/20` tests passing across 4 suites):
+Observed coverage across controllers and middleware (`20/20` tests passing across 4 suites):
 
-- Statements: `98.9%`
-- Branches: `93.1%`
+- Statements: `99.41%`
+- Branches: `92.98%`
 - Functions: `100%`
-- Lines: `98.89%`
+- Lines: `99.4%`
 
 ### Client Tests (Vitest + React Testing Library)
 
-Covers form validation, registration/JWT storage, free/taken slot rendering, `409` conflict inline alerts, and protected route redirects (`5/5` tests passing across 3 suites).
+Covers form validation, registration/token storage, free/taken slot rendering, `409` conflict inline alerts, and protected route redirects (`5/5` tests passing across 3 suites).
 
 ```bash
 cd client
