@@ -4,51 +4,54 @@ DrAppt is a local-first doctor appointment scheduling application built on the M
 
 ## Architecture
 
-Both the backend (`server/`) and frontend (`client/`) follow a **feature-first architecture**. Each domain capability is self-contained with its own model, validation, service, controller, routes, or UI components, while cross-cutting concerns live in `shared/` and `config/`.
+Both the backend (`server/`) and frontend (`client/`) follow a **feature-first architecture**. Each domain capability owns its models, validation, services, controllers, routes, or UI components, while cross-cutting utilities and middleware live in `shared/` and `config/`.
 
 ```
 drappt/
 ├── server/
 │   ├── src/
-│   │   ├── config/                 # Environment and database connection
-│   │   ├── shared/                 # Auth middleware, central error handler, AppError, validation helpers
+│   │   ├── config/                 # Environment configuration and Mongoose connection helper
+│   │   ├── shared/                 # Auth middleware, central error handler, AppError, validation utils
 │   │   ├── features/
 │   │   │   ├── auth/               # User model, register/login validation, service, controller, routes
-│   │   │   ├── doctors/            # Doctor model, seed data, service, controller, routes
-│   │   │   └── appointments/       # Appointment model, slot conflict logic, service, controller, routes
-│   │   ├── app.js                  # Express application wiring
+│   │   │   ├── doctors/            # Doctor model, idempotent seed, slot availability service, controller, routes
+│   │   │   └── appointments/       # Appointment model, slot-conflict service, controller, routes
+│   │   ├── app.js                  # Express app wiring
 │   │   ├── server.js               # HTTP server entrypoint
-│   │   └── seed.js                 # Local database seeder
-│   ├── tests/                      # Jest + Supertest API integration tests
+│   │   └── seed.js                 # Local database seed CLI
+│   ├── tests/                      # Jest + Supertest API tests (uses drappt_test DB)
 │   ├── .env.example
+│   ├── jest.config.js
 │   └── package.json
 └── client/
     ├── src/
-    │   ├── shared/                 # Axios client, auth context, protected route, UI primitives, icons
+    │   ├── shared/                 # Axios HTTP client, AuthContext, ProtectedRoute, UI primitives, inline SVG icons
     │   ├── features/
-    │   │   ├── auth/               # Login and registration views and API module
+    │   │   ├── auth/               # Login and registration screen and API module
     │   │   ├── doctors/            # Doctors directory, specialty filter, doctor detail and slot picker
     │   │   ├── appointments/       # Patient appointments list and cancellation flow
-    │   │   └── not-found/          # 404 fallback page
-    │   ├── styles/                 # Design tokens and base stylesheet
-    │   ├── App.jsx                 # Route definitions and layout shell
+    │   │   └── not-found/          # 404 fallback screen
+    │   ├── styles/                 # CSS design tokens and base stylesheet
+    │   ├── App.jsx                 # Router and application shell
     │   └── main.jsx                # React entrypoint
-    ├── tests/                      # React Testing Library component tests
+    ├── tests/                      # Vitest + React Testing Library component tests
+    ├── .env.example
+    ├── vite.config.js
     └── package.json
 ```
 
 ## Key Design Decisions
 
-- **Double-booking prevention**: The `Appointment` collection defines a partial unique index on `{ doctorId: 1, date: 1, time: 1 }` filtered to `{ status: 'booked' }`. Concurrent requests for the same slot fail deterministically with MongoDB duplicate key error `11000`, which the API maps to HTTP `409` (`Slot already booked`). Cancelled appointments leave the partial index so the slot immediately becomes available again while preserving booking history.
-- **Central error handling**: All synchronous and asynchronous errors pass through a single Express error middleware that formats responses as `{ "error": "<message>" }` without leaking stack traces.
-- **Local-only execution**: Runs completely offline against local MongoDB (`mongodb://127.0.0.1:27017/drappt`), using system fonts and bundled SVG icons with zero external CDNs or third-party services.
+- **Double-booking prevention**: The `Appointment` collection defines a partial unique index on `{ doctorId: 1, date: 1, time: 1 }` filtered to `{ status: 'booked' }`. Concurrent requests for the same slot fail deterministically with MongoDB duplicate key error `11000`, which the API returns as HTTP `409` (`{ "error": "Slot already booked" }`). Cancelled appointments drop out of the partial index so the slot immediately becomes available again while preserving history.
+- **Central error handling**: All errors flow into a single Express error middleware that returns `{ "error": "<message>" }` with the matching status code (`400`, `401`, `403`, `404`, `409`, or `500`) without exposing stack traces.
+- **Local-only execution**: Runs offline against local MongoDB (`mongodb://127.0.0.1:27017/drappt`) using system fonts, plain CSS design tokens, and bundled inline SVG icons with no external CDNs or third-party services.
 
 ## Local Setup
 
 ### Prerequisites
 
 - Node.js (v18 or newer)
-- MongoDB Community Server running locally on port `27017`
+- MongoDB Community Server running locally on `127.0.0.1:27017`
 
 ### 1. Server Setup
 
@@ -62,17 +65,20 @@ npm run dev
 
 The Express API listens on `http://localhost:5000`.
 
+Note for macOS users: macOS Control Center (AirPlay Receiver) listens on port `5000` by default and returns HTTP `403` on requests to `localhost:5000`. Either disable AirPlay Receiver in System Settings (General -> AirDrop & Handoff -> AirPlay Receiver) or set `PORT=5001` in `server/.env` and `VITE_API_URL=http://localhost:5001/api` in `client/.env`.
+
 ### 2. Client Setup
 
 ```bash
 cd client
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-The Vite development server runs on `http://localhost:5173`.
+Open `http://localhost:5173` in your browser.
 
-## API Endpoints
+## API Specification
 
 All endpoints except `/api/auth/register` and `/api/auth/login` require an `Authorization: Bearer <token>` header.
 
@@ -86,11 +92,43 @@ All endpoints except `/api/auth/register` and `/api/auth/login` require an `Auth
 | GET | `/api/appointments/me` | Yes | List authenticated patient appointments | `200` |
 | PATCH | `/api/appointments/:id/cancel` | Yes | Cancel own booked appointment | `200` |
 
+## Sample Responses
+
+### Successful Booking (`201 Created`)
+
+```json
+{
+  "appointment": {
+    "id": "6b102df128fc6227dfa5ca72",
+    "userId": "6b102df028fc6227dfa5ca6b",
+    "doctorId": "6b1029872e50017ea59e80d2",
+    "doctor": {
+      "id": "6b1029872e50017ea59e80d2",
+      "name": "Dr. Ananya Rao",
+      "specialty": "Cardiology",
+      "experienceYears": 14
+    },
+    "date": "2026-12-20",
+    "time": "10:00",
+    "status": "booked",
+    "createdAt": "2026-12-02T14:40:49.361Z"
+  }
+}
+```
+
+### Double-Booking Conflict (`409 Conflict`)
+
+```json
+{
+  "error": "Slot already booked"
+}
+```
+
 ## Testing
 
 ### Server Tests (Jest + Supertest)
 
-Uses a separate local test database (`mongodb://127.0.0.1:27017/drappt_test`).
+Runs against the separate local test database `mongodb://127.0.0.1:27017/drappt_test` and covers scenarios T1 through T11, simultaneous double-booking requests, and all HTTP error paths (`400`, `401`, `403`, `404`, `409`, `500`).
 
 ```bash
 cd server
@@ -98,7 +136,16 @@ npm test
 npm run test:coverage
 ```
 
+Observed coverage across controllers, services, and middleware (`20/20` tests passing across 4 suites):
+
+- Statements: `98.9%`
+- Branches: `93.1%`
+- Functions: `100%`
+- Lines: `98.89%`
+
 ### Client Tests (Vitest + React Testing Library)
+
+Covers form validation, registration/JWT storage, free/taken slot rendering, `409` conflict inline alerts, and protected route redirects (`5/5` tests passing across 3 suites).
 
 ```bash
 cd client
