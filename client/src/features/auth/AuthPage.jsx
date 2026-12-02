@@ -28,6 +28,9 @@ export function AuthPage({ initialMode = 'login' }) {
   const isRegister = mode === 'register';
 
   function switchMode(nextMode) {
+    if (nextMode === mode) {
+      return;
+    }
     setMode(nextMode);
     setError('');
   }
@@ -82,16 +85,12 @@ export function AuthPage({ initialMode = 'login' }) {
     <div className="auth-shell">
       <aside className="auth-showcase">
         <div className="auth-showcase-top">
-          <div className="page-eyebrow">
-            <span className="eyebrow-dot" />
-            <span>Outpatient clinic portal</span>
-          </div>
           <h1 className="auth-title">
             <span className="title-muted">Simple</span> doctor{' '}
             <span className="title-muted">appointment</span> scheduling
           </h1>
           <p className="auth-subtitle">
-            Browse local specialists by department, inspect open consultation hours, and reserve a time slot in seconds.
+            Browse local clinic specialists, inspect open hours by date, and reserve a time slot without double booking.
           </p>
         </div>
 
@@ -117,17 +116,20 @@ export function AuthPage({ initialMode = 'login' }) {
 
       <section className="card auth-card">
         <div className="auth-card-header">
-          <h2 className="auth-card-title">
-            {isRegister ? 'Create patient account' : 'Patient sign in'}
-          </h2>
-          <p className="auth-card-subtitle">
-            {isRegister
-              ? 'Register with your name, email, and a password'
-              : 'Enter your credentials to view doctors and appointments'}
-          </p>
+          <div key={mode} className="auth-card-header-copy">
+            <h2 className="auth-card-title">
+              {isRegister ? 'Create patient account' : 'Patient sign in'}
+            </h2>
+            <p className="auth-card-subtitle">
+              {isRegister
+                ? 'Enter your name, email, and a password to register'
+                : 'Sign in to view doctors and manage your visits'}
+            </p>
+          </div>
         </div>
 
-        <div className="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <div className="auth-tabs" data-mode={mode} role="tablist" aria-label="Authentication mode">
+          <span className="auth-tab-thumb" aria-hidden="true" />
           <button
             type="button"
             role="tab"
@@ -151,23 +153,27 @@ export function AuthPage({ initialMode = 'login' }) {
         <Alert variant="error" message={error} />
 
         <form className="form-stack" onSubmit={handleSubmit} noValidate>
-          {isRegister ? (
-            <div className="field-group">
-              <label htmlFor="auth-name" className="field-label">
-                Full name
-              </label>
-              <input
-                id="auth-name"
-                type="text"
-                autoComplete="name"
-                className="field-input"
-                placeholder="Asha Verma"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
+          <div className={`name-field-collapse ${isRegister ? 'open' : ''}`} aria-hidden={!isRegister}>
+            <div className="name-field-inner">
+              <div className="field-group">
+                <label htmlFor="auth-name" className="field-label">
+                  Full name
+                </label>
+                <input
+                  id="auth-name"
+                  type="text"
+                  autoComplete="name"
+                  className="field-input"
+                  placeholder="Asha Verma"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  disabled={!isRegister}
+                  tabIndex={isRegister ? 0 : -1}
+                  required={isRegister}
+                />
+              </div>
             </div>
-          ) : null}
+          </div>
 
           <div className="field-group">
             <label htmlFor="auth-email" className="field-label">
@@ -185,7 +191,7 @@ export function AuthPage({ initialMode = 'login' }) {
             />
           </div>
 
-          <div className="field-group">
+          <div className="field-group field-spacing">
             <label htmlFor="auth-password" className="field-label">
               Password
             </label>
