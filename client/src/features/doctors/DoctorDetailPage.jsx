@@ -27,9 +27,11 @@ export function DoctorDetailPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const loadSlots = useCallback(async () => {
+  const loadSlots = useCallback(async ({ preserveError = false } = {}) => {
     setLoading(true);
-    setError('');
+    if (!preserveError) {
+      setError('');
+    }
     try {
       const data = await fetchDoctorSlots({ doctorId, date });
       setDoctor(data.doctor);
@@ -72,7 +74,7 @@ export function DoctorDetailPage() {
       await loadSlots();
     } catch (err) {
       setError(getErrorMessage(err, 'Unable to book slot'));
-      await loadSlots();
+      await loadSlots({ preserveError: true });
     } finally {
       setBooking(false);
     }
